@@ -2,7 +2,7 @@ export const weddingConfig = {
   couple: "Meghana & Kunal",
   tagline: "MEant for ALways..",
   weddingDate: "2027-02-14T16:00:00+05:30",
-  weddingDateLabel: "[Wedding Date]",
+  weddingDateLabel: "16.02.2027",
   googleFormUrl:
     "https://docs.google.com/forms/d/e/1FAIpQLSc7_a1OKBkPIp4_LNGSuObUOj-C7SZPbZ2HvFEkrbbGgoyiCw/viewform?usp=publish-editor",
   heroImage:
