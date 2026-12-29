@@ -1,12 +1,19 @@
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu } from "lucide-react";
 import { motion } from "framer-motion";
+import { Button } from "./ui/Button";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+  SheetTrigger,
+} from "./ui/sheet";
 
 const links = ["Home", "Our Story", "Events", "Gallery", "RSVP"];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 40);
     handleScroll();
@@ -38,32 +45,34 @@ export default function Navbar() {
             </a>
           ))}
         </div>
-        <button
-          className="md:hidden"
-          onClick={() => setOpen(!open)}
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-        >
-          {open ? <X /> : <Menu />}
-        </button>
-      </nav>
-      {open && (
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mobile-menu md:hidden"
-        >
-          {links.map((link) => (
-            <a
-              key={link}
-              href={`#${link.toLowerCase().replace(" ", "-")}`}
-              onClick={() => setOpen(false)}
+        <Sheet>
+          <SheetTrigger asChild>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="md:hidden"
+              aria-label="Open menu"
             >
-              {link}
-            </a>
-          ))}
-        </motion.div>
-      )}
+              <Menu />
+            </Button>
+          </SheetTrigger>
+          <SheetContent className="mobile-menu-sheet md:hidden">
+            <SheetTitle className="sr-only">Mobile navigation</SheetTitle>
+            <SheetDescription className="sr-only">
+              Navigate to the wedding sections
+            </SheetDescription>
+            <div className="mobile-menu">
+              {links.map((link) => (
+                <SheetTrigger asChild key={link}>
+                  <a href={`#${link.toLowerCase().replace(" ", "-")}`}>
+                    {link}
+                  </a>
+                </SheetTrigger>
+              ))}
+            </div>
+          </SheetContent>
+        </Sheet>
+      </nav>
     </motion.header>
   );
 }

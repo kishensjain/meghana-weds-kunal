@@ -1,7 +1,14 @@
 import { useCallback, useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { galleryImages } from "../data/gallery";
+import { Button } from "./ui/Button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from "./ui/dialog";
 
 export default function Gallery() {
   const [active, setActive] = useState(null);
@@ -51,32 +58,36 @@ export default function Gallery() {
           </motion.button>
         ))}
       </div>
-      <AnimatePresence>
+      <Dialog
+        open={active !== null}
+        onOpenChange={(open) => {
+          if (!open) close();
+        }}
+      >
         {active !== null && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="lightbox"
-            onClick={close}
-          >
-            <button
+          <DialogContent className="lightbox" onPointerDownOutside={close}>
+            <DialogTitle className="sr-only">Photo gallery</DialogTitle>
+            <DialogDescription className="sr-only">
+              View and navigate through wedding photos
+            </DialogDescription>
+            <Button
+              variant="ghost"
+              size="icon"
               className="lightbox-close"
               onClick={close}
               aria-label="Close gallery"
             >
               <X />
-            </button>
-            <button
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
               className="lightbox-arrow lightbox-prev"
-              onClick={(event) => {
-                event.stopPropagation();
-                move(-1);
-              }}
+              onClick={() => move(-1)}
               aria-label="Previous photo"
             >
               <ChevronLeft />
-            </button>
+            </Button>
             <motion.img
               key={active}
               initial={{ opacity: 0, scale: 0.96 }}
@@ -85,19 +96,18 @@ export default function Gallery() {
               alt={galleryImages[active].alt}
               onClick={(event) => event.stopPropagation()}
             />
-            <button
+            <Button
+              variant="ghost"
+              size="icon"
               className="lightbox-arrow lightbox-next"
-              onClick={(event) => {
-                event.stopPropagation();
-                move(1);
-              }}
+              onClick={() => move(1)}
               aria-label="Next photo"
             >
               <ChevronRight />
-            </button>
-          </motion.div>
+            </Button>
+          </DialogContent>
         )}
-      </AnimatePresence>
+      </Dialog>
     </section>
   );
 }
