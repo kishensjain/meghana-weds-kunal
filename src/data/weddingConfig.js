@@ -3,7 +3,8 @@ export const weddingConfig = {
   tagline: "MEant for ALways..",
   weddingDate: "2027-02-14T16:00:00+05:30",
   weddingDateLabel: "[Wedding Date]",
-  googleFormUrl: "[INSERT GOOGLE FORM LINK]",
+  googleFormUrl:
+    "https://docs.google.com/forms/d/e/1FAIpQLSc7_a1OKBkPIp4_LNGSuObUOj-C7SZPbZ2HvFEkrbbGgoyiCw/viewform?usp=publish-editor",
   heroImage:
     "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2400&q=85",
   closingImage:
