@@ -1,6 +1,6 @@
-import { motion } from "framer-motion"
-import { CalendarDays, Clock3, MapPin, ExternalLink } from "lucide-react"
-import { events } from "../data/events"
+import { motion } from "framer-motion";
+import { CalendarDays, Clock3, MapPin, ExternalLink } from "lucide-react";
+import { events } from "../data/events";
 
 export default function Events() {
   return (
@@ -27,15 +27,33 @@ export default function Events() {
               <h3>{event.name}</h3>
               <p className="event-description">{event.description}</p>
               <div className="event-meta">
-                <span><CalendarDays size={15} />{event.date}</span>
-                <span><Clock3 size={15} />{event.time}</span>
-                <span><MapPin size={15} />{event.venue}</span>
+                <span>
+                  <CalendarDays size={15} />
+                  {event.date}
+                </span>
+                <span>
+                  <Clock3 size={15} />
+                  {event.time}
+                </span>
+                <span>
+                  <MapPin size={15} />
+                  {event.venue}
+                </span>
               </div>
-              {event.mapUrl && <a href={event.mapUrl} target="_blank" rel="noreferrer" className="event-map">View location <ExternalLink size={13} /></a>}
+              {event.mapUrl && (
+                <a
+                  href={event.mapUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="event-map"
+                >
+                  View location <ExternalLink size={13} />
+                </a>
+              )}
             </div>
           </motion.article>
         ))}
       </div>
     </section>
-  )
+  );
 }

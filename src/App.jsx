@@ -1,11 +1,11 @@
-import Navbar from "./components/Navbar"
-import Hero from "./components/Hero"
-import LoveStory from "./components/LoveStory"
-import Events from "./components/Events"
-import Gallery from "./components/Gallery"
-import Countdown from "./components/Countdown"
-import RSVP from "./components/RSVP"
-import Footer from "./components/Footer"
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import LoveStory from "./components/LoveStory";
+import Events from "./components/Events";
+import Gallery from "./components/Gallery";
+import Countdown from "./components/Countdown";
+import RSVP from "./components/RSVP";
+import Footer from "./components/Footer";
 
 export default function App() {
   return (
@@ -19,5 +19,5 @@ export default function App() {
       <RSVP />
       <Footer />
     </main>
-  )
+  );
 }

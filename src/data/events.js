@@ -5,7 +5,8 @@ export const events = [
     time: "11:00 AM",
     venue: "The Courtyard",
     description: "A sunlit morning of turmeric, laughter and blessings.",
-    image: "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1200&q=80",
+    image:
+      "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1200&q=80",
   },
   {
     name: "Mehendi",
@@ -13,7 +14,8 @@ export const events = [
     time: "4:00 PM",
     venue: "The Garden Pavilion",
     description: "Intricate henna, fragrant blooms and stories shared.",
-    image: "https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?auto=format&fit=crop&w=1200&q=80",
+    image:
+      "https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?auto=format&fit=crop&w=1200&q=80",
   },
   {
     name: "Sangeet",
@@ -21,7 +23,8 @@ export const events = [
     time: "7:00 PM",
     venue: "The Grand Ballroom",
     description: "An evening of music, dance and joyful celebration.",
-    image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80",
+    image:
+      "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80",
   },
   {
     name: "Wedding Ceremony",
@@ -36,6 +39,7 @@ export const events = [
     time: "8:00 PM",
     venue: "The Imperial Ballroom",
     description: "A glamorous evening to celebrate the beginning of forever.",
-    image: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=80",
+    image:
+      "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=80",
   },
-]
+];
